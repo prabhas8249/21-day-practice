@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>21 Day Practice - 5 Daily Missions</title>
+<style>
+*{box-sizing:border-box;font-family:Inter,system-ui,sans-serif}
+body{margin:0;background:#0f1226;color:#fff;padding:16px;padding-bottom:40px}
+header{text-align:center}
+header h1{font-size:30px;margin:8px 0 4px}
+header p{opacity:.7;margin:4px}
+.top-card{background:linear-gradient(135deg,#7c5cff,#00d4ff);border-radius:20px;padding:20px;text-align:center;margin:16px 0}
+.top-card h2{margin:0;font-size:24px}
+.top-card p{margin:6px 0}
+#dayBar{height:12px;background:rgba(255,255,255,.3);border-radius:99px;overflow:hidden;margin-top:12px}
+#dayFill{height:100%;width:4.7%;background:#fff;transition:.5s}
+.days{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:14px 0}
+.day-circle{width:32px;height:32px;border-radius:50%;background:#1c2050;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;border:1px solid #333766}
+.day-circle.active{background:#00e68c;color:#000}
+.day-circle.today{border:2px solid #fff;transform:scale(1.15)}
+.progress-card{background:#1c2050;border-radius:20px;padding:18px;text-align:center}
+#progressBar{height:12px;background:#333766;border-radius:99px;overflow:hidden;margin-top:10px}
+#progressFill{height:100%;width:0%;background:linear-gradient(90deg,#7c5cff,#00d4ff);transition:.5s}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+@media(max-width:600px){.grid{grid-template-columns:1fr 1fr}}
+.card{background:#1c2050;border-radius:20px;padding:16px;cursor:pointer;text-align:left}
+.card h3{margin:8px 0 4px;font-size:16px}
+.card p{opacity:.75;font-size:13px;margin:0}
+.card .emoji{font-size:30px}
+.done{border:2px solid #00e68c}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);align-items:center;justify-content:center;padding:14px;z-index:10}
+.modal.open{display:flex}
+.modal-box{background:#fff;color:#111;width:100%;max-width:480px;border-radius:24px;padding:22px;max-height:90vh;overflow:auto}
+button{background:#7c5cff;color:#fff;border:0;padding:13px 18px;border-radius:99px;font-weight:700;cursor:pointer;width:100%;margin-top:12px;font-size:15px}
+input,textarea{width:100%;padding:12px;border-radius:12px;border:1px solid #ddd;margin-top:10px;font-size:15px}
+.todo-item{display:flex;gap:10px;align-items:center;background:#f2f2f2;padding:10px;border-radius:12px;margin-top:8px}
+.timer{font-size:40px;text-align:center;font-weight:800;margin:14px 0}
+.small{font-size:13px;opacity:.7}
+</style>
+</head>
+<body>
+<header>
+<p id="date"></p>
+<h1>✨ 21 Day Practice</h1>
+<p>5 Daily Missions • Small steps. Big change.</p>
+</header>
+
+<div class="top-card">
+<h2 id="dayTitle">Day 1 of 21</h2>
+<p id="streakText">🔥 1 Day Streak • Keep going!</p>
+<div id="dayBar"><div id="dayFill"></div></div>
+<p class="small">Your 21-day journey</p>
+<div class="days" id="daysRow"></div>
+</div>
+
+<div class="progress-card">
+<h2 id="progressText" style="margin:0">0 / 5 Completed Today</h2>
+<p class="small">Resets at midnight • <span id="countdown"></span> left today</p>
+<div id="progressBar"><div id="progressFill"></div></div>
+</div>
+
+<div class="grid" id="missionGrid"></div>
+<p style="text-align:center;opacity:.6;font-size:13px;margin-top:20px">Day 21 = Celebration + Certificate 🎉</p>
+
+<div class="modal" id="modal"><div class="modal-box" id="modalBox"></div></div>
+
+<script>
+const missions=[
+{id:'challenge',emoji:'🎯',title:'Daily Challenge',desc:'One brave action'},
+{id:'meditation',emoji:'🧘',title:'Meditation',desc:'5 min calm mind'},
+{id:'todo',emoji:'✅',title:'To-Do List',desc:'3 important tasks'},
+{id:'book',emoji:'📚',title:'Book',desc:'Read & grow'},
+{id:'sleep',emoji:'🌙',title:'Sleep Thought',desc:'End day in peace'},
+];
+const challenges=[
+"10 pushups + drink 3L water","No phone for 30 min after waking","Walk 20 min without music","Compliment 3 people today","Learn 5 new English words","Write 3 things you are grateful for","Do 20 squats + stretch 5 min","Talk to one new person","Clean your room for 10 min","Read 10 pages of any book","No sugar today","Meditate 10 minutes","Help one person today","Write your goals for next month","Wake up 30 min early","Do a digital detox for 1 hour","Cook one healthy meal","Practice deep breathing 10 times","Journal for 10 minutes","Plan tomorrow tonight","Celebrate yourself - you did 21 days!"];
+const books=[
+{t:"Atomic Habits",a:"James Clear",w:"Small habits create big results."},
+{t:"The Alchemist",a:"Paulo Coelho",w:"Follow your dreams."},
+{t:"Ikigai",a:"Hector Garcia",w:"Find your reason to live."},
+{t:"Deep Work",a:"Cal Newport",w:"Focus in a distracted world."},
+{t:"Think Like a Monk",a:"Jay Shetty",w:"Calm mind, clear life."},
+{t:"The Power of Now",a:"Eckhart Tolle",w:"Live in this moment."},
+{t:"Rich Dad Poor Dad",a:"Robert Kiyosaki",w:"Learn about money."}];
+const thoughts=[
+"You did enough today. Rest is also progress.",
+"Let go of what you cannot control. Keep what makes you peaceful.",
+"Tomorrow is a fresh page. Sleep well.",
+"Be proud - you showed up today.",
+"Small progress is still progress.",
+"You are becoming better every day."];
+
+let startDate = localStorage.getItem('startDate');
+if(!startDate){ startDate = new Date().toDateString(); localStorage.setItem('startDate', startDate); }
+let start = new Date(startDate);
+let today = new Date(); today.setHours(0,0,0,0); start.setHours(0,0,0,0);
+let currentDay = Math.floor((today - start)/86400000) + 1;
+if(currentDay > 21) currentDay = 21;
+if(currentDay < 1) currentDay = 1;
+
+let done = JSON.parse(localStorage.getItem('done_'+currentDay) || '[]');
+let todos = JSON.parse(localStorage.getItem('todos') || '[]');
+document.getElementById('date').innerText = new Date().toDateString();
+document.getElementById('dayTitle').innerText = `Day ${currentDay} of 21`;
+document.getElementById('dayFill').style.width = (currentDay/21*100)+'%';
+document.getElementById('streakText').innerText = `🔥 ${currentDay} Day Streak • Keep going!`;
+
+let daysHtml = '';
+for(let i=1;i<=21;i++){ daysHtml += `<div class="day-circle ${i<currentDay?'active':''} ${i===currentDay?'today':''}">${i}</div>`; }
+document.getElementById('daysRow').innerHTML = daysHtml;
+
+function save(){ localStorage.setItem('done_'+currentDay, JSON.stringify(done)); localStorage.setItem('todos', JSON.stringify(todos)); render(); }
+function render(){
+document.getElementById('progressText').innerText = `${done.length} / 5 Completed Today`;
+document.getElementById('progressFill').style.width = (done.length/5*100)+'%';
+document.getElementById('missionGrid').innerHTML = missions.map(m=>`
+<div class="card ${done.includes(m.id)?'done':''}" onclick="openMission('${m.id}')">
+<div class="emoji">${m.emoji}</div><h3>${m.title} ${done.includes(m.id)?'✓':''}</h3><p>${m.desc}</p>
+</div>`).join('');
+if(done.length===5 && currentDay===21){ setTimeout(()=>{ alert('🎉 CONGRATULATIONS! You completed 21 Days! You are unstoppable!'); },500); }
+}
+function openMission(id){
+const box=document.getElementById('modalBox');
+document.getElementById('modal').classList.add('open');
+let html=`<button onclick="closeModal()" style="background:#eee;color:#111;width:auto;float:right">✕ Close</button><br><br>`;
+if(id==='challenge') html+=`<h2>🎯 Day ${currentDay} Challenge</h2><p style="font-size:20px;line-height:1.5">${challenges[currentDay-1]}</p><p class="small">Week ${currentDay<=7?1:currentDay<=14?2:3} • ${currentDay<=7?'Start Small':currentDay<=14?'Go Deeper':'Master It'}</p><button onclick="complete('${id}')">Mark as Done ✅</button>`;
+if(id==='meditation') html+=`<h2>🧘 Meditation - Day ${currentDay}</h2><iframe width="100%" height="220" src="https://www.youtube.com/embed/inpok4MKVLM" frameborder="0" allowfullscreen></iframe><div class="timer" id="timer">05:00</div><button onclick="startTimer()">Start 5-Min Timer</button><button onclick="complete('${id}')">I Meditated ✅</button>`;
+if(id==='todo') html+=`<h2>✅ To-Do List</h2><input id="todoInput" placeholder="Add a task..."><button onclick="addTodo()">Add Task</button><div>${todos.map((t,i)=>`<div class="todo-item"><input type="checkbox" ${t.done?'checked':''} onchange="toggleTodo(${i})"><span style="${t.done?'text-decoration:line-through':''}">${t.text}</span><span onclick="delTodo(${i})" style="margin-left:auto;cursor:pointer">🗑️</span></div>`).join('')}</div><button onclick="complete('${id}')">Complete Mission ✅</button>`;
+if(id==='book'){let b=books[(currentDay-1)%books.length];html+=`<h2>📚 Day ${currentDay} Book</h2><h3>${b.t}</h3><p>by ${b.a}</p><p>${b.w}</p><p class="small">Read 10 minutes today.</p><button onclick="complete('${id}')">Added to My List ✅</button>`;}
+if(id==='sleep){let th=thoughts[(currentDay-1)%thoughts.length];html+=`<h2>🌙 Before Sleep - Day ${currentDay}</h2><p style="font-size:20px;line-height:1.6">${th}</p><textarea placeholder="Write one good thing from today..."></textarea><button onclick="complete('${id}')">Sleep Peacefully 🌙</button>`;}
+box.innerHTML=html;
+}
+function closeModal(){document.getElementById('modal').classList.remove('open');}
+function complete(id){if(!done.includes(id))done.push(id);save();closeModal();}
+function addTodo(){let v=document.getElementById('todoInput').value;if(!v)return;todos.push({text:v,done:false});save();openMission('todo');}
+function toggleTodo(i){todos[i].done=!todos[i].done;save();openMission('todo');}
+function delTodo(i){todos.splice(i,1);save();openMission('todo');}
+let timeLeft=300, timerInt;
+function startTimer(){clearInterval(timerInt);timerInt=setInterval(()=>{timeLeft--;let m=Math.floor(timeLeft/60),s=timeLeft%60;let el=document.getElementById('timer');if(el)el.innerText=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;if(timeLeft<=0){clearInterval(timerInt);alert('Meditation complete. Well done!');}},1000);}
+function updateCountdown(){let now=new Date();let mid=new Date();mid.setHours(24,0,0,0);let diff=mid-now;let h=Math.floor(diff/3600000),m=Math.floor(diff%3600000/60000);document.getElementById('countdown').innerText=`${h}h ${m}m`;}
+setInterval(updateCountdown,1000);updateCountdown();render();
+</script>
+</body>
+</html>
