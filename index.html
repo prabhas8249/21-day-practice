@@ -1,71 +1,79 @@
 
-<!DOCTYPE html>
+html = r'''<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>21 Day Practice - 5 Daily Missions</title>
+<title>21 Day Practice</title>
 <style>
 *{box-sizing:border-box;font-family:Inter,system-ui,sans-serif}
 body{margin:0;background:#0f1226;color:#fff;padding:16px;padding-bottom:40px}
 header{text-align:center}
-header h1{font-size:30px;margin:8px 0 4px}
-header p{opacity:.7;margin:4px}
+#date{opacity:.7;font-size:13px}
+.brand-logo{display:flex;align-items:center;justify-content:center;gap:12px;margin:10px auto 18px}
+.logo-icon{width:58px;height:58px;border-radius:18px;background:linear-gradient(135deg,#282052,#151a3d);border:1px solid rgba(255,215,100,.5);box-shadow:0 0 22px rgba(124,92,255,.35);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.logo-icon svg{width:42px;height:42px}
+.brand-name{text-align:left}
+.brand-name h1{font-size:23px;margin:0;background:linear-gradient(90deg,#ffe29a,#fff);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.brand-name p{font-size:10px;letter-spacing:2px;color:#a99aff;margin:5px 0 0;text-transform:uppercase}
+header>p:last-child{opacity:.7;margin:4px}
 .top-card{background:linear-gradient(135deg,#7c5cff,#00d4ff);border-radius:20px;padding:20px;text-align:center;margin:16px 0}
 .top-card h2{margin:0;font-size:24px}
 .top-card p{margin:6px 0}
 #dayBar{height:12px;background:rgba(255,255,255,.3);border-radius:99px;overflow:hidden;margin-top:12px}
-#dayFill{height:100%;width:4.7%;background:#fff;transition:.5s}
-.days{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:14px 0}
+#dayFill{height:100%;background:#fff;transition:.5s}
+.days{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:14px 0 0}
 .day-circle{width:32px;height:32px;border-radius:50%;background:#1c2050;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;border:1px solid #333766}
 .day-circle.active{background:#00e68c;color:#000}
-.day-circle.today{border:2px solid #fff;transform:scale(1.15)}
+.day-circle.today{border:2px solid #fff;transform:scale(1.12)}
 .progress-card{background:#1c2050;border-radius:20px;padding:18px;text-align:center}
 #progressBar{height:12px;background:#333766;border-radius:99px;overflow:hidden;margin-top:10px}
 #progressFill{height:100%;width:0%;background:linear-gradient(90deg,#7c5cff,#00d4ff);transition:.5s}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
-@media(max-width:600px){.grid{grid-template-columns:1fr 1fr}}
 .card{background:#1c2050;border-radius:20px;padding:16px;cursor:pointer;text-align:left}
 .card h3{margin:8px 0 4px;font-size:16px}
 .card p{opacity:.75;font-size:13px;margin:0}
 .card .emoji{font-size:30px}
 .done{border:2px solid #00e68c}
+button{background:#7c5cff;color:#fff;border:0;padding:13px 18px;border-radius:99px;font-weight:700;cursor:pointer;width:100%;margin-top:12px;font-size:15px}
+button.secondary{background:#292d59}
+button.warning{background:#a83c52}
+button.ghost{background:transparent;border:1px solid #555b89}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.actions button{margin-top:0}
 .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);align-items:center;justify-content:center;padding:14px;z-index:10}
 .modal.open{display:flex}
 .modal-box{background:#fff;color:#111;width:100%;max-width:480px;border-radius:24px;padding:22px;max-height:90vh;overflow:auto}
-button{background:#7c5cff;color:#fff;border:0;padding:13px 18px;border-radius:99px;font-weight:700;cursor:pointer;width:100%;margin-top:12px;font-size:15px}
+.modal-box button{margin-top:12px}
 input,textarea{width:100%;padding:12px;border-radius:12px;border:1px solid #ddd;margin-top:10px;font-size:15px}
 .todo-item{display:flex;gap:10px;align-items:center;background:#f2f2f2;padding:10px;border-radius:12px;margin-top:8px}
 .todo-item input{width:auto;margin:0}
 .timer{font-size:40px;text-align:center;font-weight:800;margin:14px 0}
 .small{font-size:13px;opacity:.7}
+.history-item{background:#f1f1f1;border-radius:12px;padding:12px;margin-top:10px}
+@media(max-width:360px){.brand-name h1{font-size:20px}.logo-icon{width:50px;height:50px}.card{padding:12px}}
 </style>
 </head>
 <body>
-
 <header>
-  <p id="date"></p>
-
-  <div class="brand-logo">
-    <div class="logo-icon">
-      <svg viewBox="0 0 100 100" fill="none"
-           xmlns="http://www.w3.org/2000/svg">
-        <path d="M50 78 C25 78 15 57 18 39 C34 42 46 54 50 78Z" fill="#C5A3FF"/>
-        <path d="M50 78 C75 78 85 57 82 39 C66 42 54 54 50 78Z" fill="#8B75FF"/>
-        <path d="M50 78 C31 59 37 31 50 17 C63 31 69 59 50 78Z" fill="#FFD76B"/>
-        <path d="M50 78 C38 65 25 65 17 71 C29 88 43 88 50 78Z" fill="#E9C46A"/>
-        <path d="M50 78 C62 65 75 65 83 71 C71 88 57 88 50 78Z" fill="#D6A84F"/>
-        <path d="M50 78 V91" stroke="#FFD76B" stroke-width="3" stroke-linecap="round"/>
-      </svg>
-    </div>
-
-    <div class="brand-name">
-      <h1>21 Day Practice</h1>
-      <p>DISCIPLINE • FOCUS • GROWTH</p>
-    </div>
+<p id="date"></p>
+<div class="brand-logo">
+  <div class="logo-icon">
+    <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M50 78 C25 78 15 57 18 39 C34 42 46 54 50 78Z" fill="#C5A3FF"/>
+      <path d="M50 78 C75 78 85 57 82 39 C66 42 54 54 50 78Z" fill="#8B75FF"/>
+      <path d="M50 78 C31 59 37 31 50 17 C63 31 69 59 50 78Z" fill="#FFD76B"/>
+      <path d="M50 78 C38 65 25 65 17 71 C29 88 43 88 50 78Z" fill="#E9C46A"/>
+      <path d="M50 78 C62 65 75 65 83 71 C71 88 57 88 50 78Z" fill="#D6A84F"/>
+      <path d="M50 78 V91" stroke="#FFD76B" stroke-width="3" stroke-linecap="round"/>
+    </svg>
   </div>
-
-  <p>5 Daily Missions • Small steps. Big change.</p>
+  <div class="brand-name">
+    <h1>21 Day Practice</h1>
+    <p>DISCIPLINE • FOCUS • GROWTH</p>
+  </div>
+</div>
+<p>5 Daily Missions • Small steps. Big change.</p>
 </header>
 
 <div class="top-card">
@@ -83,14 +91,13 @@ input,textarea{width:100%;padding:12px;border-radius:12px;border:1px solid #ddd;
 </div>
 
 <div class="grid" id="missionGrid"></div>
-
-<p style="text-align:center;opacity:.6;font-size:13px;margin-top:20px">
-Day 21 = Celebration + Certificate 🎉
-</p>
-
-<div class="modal" id="modal">
-<div class="modal-box" id="modalBox"></div>
+<div class="actions">
+<button class="secondary" onclick="openSettings()">Journey settings</button>
+<button class="secondary" onclick="showHistory()">Journey history</button>
 </div>
+<p style="text-align:center;opacity:.6;font-size:13px;margin-top:20px">Day 21 = Celebration + Certificate 🎉</p>
+
+<div class="modal" id="modal"><div class="modal-box" id="modalBox"></div></div>
 
 <script>
 const missions=[
@@ -102,27 +109,13 @@ const missions=[
 ];
 
 const challenges=[
-"10 pushups + drink 3L water",
-"No phone for 30 min after waking",
-"Walk 20 min without music",
-"Compliment 3 people today",
-"Learn 5 new English words",
-"Write 3 things you are grateful for",
-"Do 20 squats + stretch 5 min",
-"Talk to one new person",
-"Clean your room for 10 min",
-"Read 10 pages of any book",
-"No sugar today",
-"Meditate 10 minutes",
-"Help one person today",
-"Write your goals for next month",
-"Wake up 30 min early",
-"Do a digital detox for 1 hour",
-"Cook one healthy meal",
-"Practice deep breathing 10 times",
-"Journal for 10 minutes",
-"Plan tomorrow tonight",
-"Celebrate yourself - you did 21 days!"
+"10 pushups + drink 3L water","No phone for 30 min after waking","Walk 20 min without music",
+"Compliment 3 people today","Learn 5 new English words","Write 3 things you are grateful for",
+"Do 20 squats + stretch 5 min","Talk to one new person","Clean your room for 10 min",
+"Read 10 pages of any book","No sugar today","Meditate 10 minutes","Help one person today",
+"Write your goals for next month","Wake up 30 min early","Do a digital detox for 1 hour",
+"Cook one healthy meal","Practice deep breathing 10 times","Journal for 10 minutes",
+"Plan tomorrow tonight","Celebrate yourself - you did 21 days!"
 ];
 
 const books=[
@@ -138,328 +131,179 @@ const books=[
 const thoughts=[
 "You did enough today. Rest is also progress.",
 "Let go of what you cannot control. Keep what makes you peaceful.",
-"Tomorrow is a fresh page. Sleep well.",
-"Be proud - you showed up today.",
-"Small progress is still progress.",
-"You are becoming better every day."
+"Tomorrow is a fresh page. Sleep well.","Be proud - you showed up today.",
+"Small progress is still progress.","You are becoming better every day."
 ];
 
-// JOURNEY DATE
+const HISTORY_KEY='journeyHistory';
+const todayString=()=>new Date().toISOString().slice(0,10);
+function readJSON(key,fallback){try{return JSON.parse(localStorage.getItem(key))??fallback}catch(e){return fallback}}
+
 let startDate=localStorage.getItem('startDate');
-
-if(!startDate){
-startDate=new Date().toDateString();
-localStorage.setItem('startDate',startDate);
-}
-
+if(!startDate){startDate=new Date().toDateString();localStorage.setItem('startDate',startDate);}
 let start=new Date(startDate);
-let today=new Date();
-
-today.setHours(0,0,0,0);
-start.setHours(0,0,0,0);
-
+let today=new Date();today.setHours(0,0,0,0);start.setHours(0,0,0,0);
 let currentDay=Math.floor((today-start)/86400000)+1;
-
 if(currentDay>21)currentDay=21;
 if(currentDay<1)currentDay=1;
 
-// DAILY DATA
-let done=JSON.parse(localStorage.getItem('done_'+currentDay)||'[]');
-let todos=JSON.parse(localStorage.getItem('todos')||'[]');
+let done=readJSON('done_'+currentDay,[]);
+let todos=readJSON('todos',[]);
+let streakStart=localStorage.getItem('streakStartDate')||startDate;
+if(!localStorage.getItem('streakStartDate'))localStorage.setItem('streakStartDate',streakStart);
+
+function getStreakDays(){
+ const s=new Date(streakStart);s.setHours(0,0,0,0);
+ const t=new Date();t.setHours(0,0,0,0);
+ return Math.max(0,Math.floor((t-s)/86400000)+1);
+}
+
+function save(){
+ localStorage.setItem('done_'+currentDay,JSON.stringify(done));
+ localStorage.setItem('todos',JSON.stringify(todos));
+ render();
+}
 
 document.getElementById('date').innerText=new Date().toDateString();
-
 document.getElementById('dayTitle').innerText=`Day ${currentDay} of 21`;
-
 document.getElementById('dayFill').style.width=(currentDay/21*100)+'%';
+document.getElementById('streakText').innerText=`🔥 ${getStreakDays()} Day Streak • Keep going!`;
 
-document.getElementById('streakText').innerText=
-`🔥 ${currentDay} Day Streak • Keep going!`;
-
-// DAY NUMBERS
 let daysHtml='';
-
 for(let i=1;i<=21;i++){
-daysHtml+=`
-<div class="day-circle ${i<currentDay?'active':''} ${i===currentDay?'today':''}">
-${i}
-</div>`;
+ daysHtml+=`<div class="day-circle ${i<currentDay?'active':''} ${i===currentDay?'today':''}">${i}</div>`;
 }
-
 document.getElementById('daysRow').innerHTML=daysHtml;
 
-// SAVE DATA
-function save(){
-localStorage.setItem('done_'+currentDay,JSON.stringify(done));
-localStorage.setItem('todos',JSON.stringify(todos));
-render();
-}
-
-// RENDER DASHBOARD
 function render(){
-
-document.getElementById('progressText').innerText=
-`${done.length} / 5 Completed Today`;
-
-document.getElementById('progressFill').style.width=
-(done.length/5*100)+'%';
-
-document.getElementById('missionGrid').innerHTML=
-missions.map(m=>`
-<div class="card ${done.includes(m.id)?'done':''}"
-onclick="openMission('${m.id}')">
-
-<div class="emoji">${m.emoji}</div>
-
-<h3>${m.title} ${done.includes(m.id)?'✓':''}</h3>
-
-<p>${m.desc}</p>
-
-</div>
-`).join('');
-
-if(done.length===5&&currentDay===21){
-setTimeout(()=>{
-alert('🎉 CONGRATULATIONS! You completed 21 Days! You are unstoppable!');
-},500);
-}
+ document.getElementById('progressText').innerText=`${done.length} / 5 Completed Today`;
+ document.getElementById('progressFill').style.width=(done.length/5*100)+'%';
+ document.getElementById('missionGrid').innerHTML=missions.map(m=>`
+ <div class="card ${done.includes(m.id)?'done':''}" onclick="openMission('${m.id}')">
+ <div class="emoji">${m.emoji}</div><h3>${m.title} ${done.includes(m.id)?'✓':''}</h3><p>${m.desc}</p>
+ </div>`).join('');
+ document.getElementById('streakText').innerText=`🔥 ${getStreakDays()} Day Streak • Keep going!`;
 }
 
-// OPEN MISSIONS
 function openMission(id){
-
-const box=document.getElementById('modalBox');
-
-document.getElementById('modal').classList.add('open');
-
-let html=`
-<button onclick="closeModal()"
-style="background:#eee;color:#111;width:auto;float:right">
-✕ Close
-</button><br><br>`;
-
-if(id==='challenge'){
-
-html+=`
-<h2>🎯 Day ${currentDay} Challenge</h2>
-
-<p style="font-size:20px;line-height:1.5">
-${challenges[currentDay-1]}
-</p>
-
-<p class="small">
-Week ${currentDay<=7?1:currentDay<=14?2:3} •
-${currentDay<=7?'Start Small':currentDay<=14?'Go Deeper':'Master It'}
-</p>
-
-<button onclick="complete('${id}')">
-Mark as Done ✅
-</button>`;
+ const box=document.getElementById('modalBox');
+ document.getElementById('modal').classList.add('open');
+ let html=`<button onclick="closeModal()" style="background:#eee;color:#111;width:auto;float:right">✕ Close</button><br><br>`;
+ if(id==='challenge')html+=`<h2>🎯 Day ${currentDay} Challenge</h2><p style="font-size:20px;line-height:1.5">${challenges[currentDay-1]}</p><p class="small">Week ${currentDay<=7?1:currentDay<=14?2:3} • ${currentDay<=7?'Start Small':currentDay<=14?'Go Deeper':'Master It'}</p><button onclick="complete('${id}')">Mark as Done ✅</button>`;
+ if(id==='meditation')html+=`<h2>🧘 Meditation - Day ${currentDay}</h2><iframe width="100%" height="220" src="https://www.youtube.com/embed/inpok4MKVLM" frameborder="0" allowfullscreen></iframe><div class="timer" id="timer">05:00</div><button onclick="startTimer()">Start 5-Min Timer</button><button onclick="complete('${id}')">I Meditated ✅</button>`;
+ if(id==='todo')html+=`<h2>✅ To-Do List</h2><input id="todoInput" placeholder="Add a task..."><button onclick="addTodo()">Add Task</button><div>${todos.map((t,i)=>`<div class="todo-item"><input type="checkbox" ${t.done?'checked':''} onchange="toggleTodo(${i})"><span style="${t.done?'text-decoration:line-through':''}">${escapeHTML(t.text)}</span><span onclick="delTodo(${i})" style="margin-left:auto;cursor:pointer">🗑️</span></div>`).join('')}</div><button onclick="complete('${id}')">Complete Mission ✅</button>`;
+ if(id==='book'){let b=books[(currentDay-1)%books.length];html+=`<h2>📚 Day ${currentDay} Book</h2><h3>${b.t}</h3><p>by ${b.a}</p><p>${b.w}</p><p class="small">Read 10 minutes today.</p><button onclick="complete('${id}')">Added to My List ✅</button>`;}
+ if(id==='sleep'){let th=thoughts[(currentDay-1)%thoughts.length];html+=`<h2>🌙 Before Sleep - Day ${currentDay}</h2><p style="font-size:20px;line-height:1.6">${th}</p><textarea id="sleepNote" placeholder="Write one good thing from today..."></textarea><button onclick="saveSleepNote()">Save Reflection</button><button onclick="complete('${id}')">Sleep Peacefully 🌙</button>`;}
+ box.innerHTML=html;
 }
 
-if(id==='meditation'){
-
-html+=`
-<h2>🧘 Meditation - Day ${currentDay}</h2>
-
-<iframe width="100%" height="220"
-src="https://www.youtube.com/embed/inpok4MKVLM"
-frameborder="0" allowfullscreen></iframe>
-
-<div class="timer" id="timer">05:00</div>
-
-<button onclick="startTimer()">Start 5-Min Timer</button>
-
-<button onclick="complete('${id}')">I Meditated ✅</button>`;
-}
-
-if(id==='todo'){
-
-html+=`
-<h2>✅ To-Do List</h2>
-
-<input id="todoInput" placeholder="Add a task...">
-
-<button onclick="addTodo()">Add Task</button>
-
-<div>
-${todos.map((t,i)=>`
-<div class="todo-item">
-
-<input type="checkbox" ${t.done?'checked':''}
-onchange="toggleTodo(${i})">
-
-<span style="${t.done?'text-decoration:line-through':''}">
-${escapeHTML(t.text)}
-</span>
-
-<span onclick="delTodo(${i})"
-style="margin-left:auto;cursor:pointer">🗑️</span>
-
-</div>
-`).join('')}
-</div>
-
-<button onclick="complete('${id}')">Complete Mission ✅</button>`;
-}
-
-if(id==='book'){
-
-let b=books[(currentDay-1)%books.length];
-
-html+=`
-<h2>📚 Day ${currentDay} Book</h2>
-
-<h3>${b.t}</h3>
-
-<p>by ${b.a}</p>
-
-<p>${b.w}</p>
-
-<p class="small">Read 10 minutes today.</p>
-
-<button onclick="complete('${id}')">Added to My List ✅</button>`;
-}
-
-if(id==='sleep'){
-
-let th=thoughts[(currentDay-1)%thoughts.length];
-
-html+=`
-<h2>🌙 Before Sleep - Day ${currentDay}</h2>
-
-<p style="font-size:20px;line-height:1.6">
-${th}
-</p>
-
-<textarea id="sleepNote" placeholder="Write one good thing from today..."></textarea>
-
-<button onclick="complete('${id}')">Sleep Peacefully 🌙</button>`;
-}
-
-box.innerHTML=html;
-}
-
-// SAFE TEXT DISPLAY
 function escapeHTML(value){
-return String(value).replace(/[&<>"']/g,function(ch){
-return {
-'&':'&amp;',
-'<':'&lt;',
-'>':'&gt;',
-'"':'&quot;',
-"'":'&#39;'
-}[ch];
-});
+ return String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+}
+function closeModal(){document.getElementById('modal').classList.remove('open');}
+function complete(id){if(!done.includes(id))done.push(id);save();closeModal();}
+function addTodo(){let v=document.getElementById('todoInput').value.trim();if(!v)return;todos.push({text:v,done:false});save();openMission('todo');}
+function toggleTodo(i){todos[i].done=!todos[i].done;save();openMission('todo');}
+function delTodo(i){todos.splice(i,1);save();openMission('todo');}
+function saveSleepNote(){
+ const note=document.getElementById('sleepNote').value;
+ localStorage.setItem('sleepNote_'+currentDay,note);
+ alert('Reflection saved.');
 }
 
-// CLOSE MODAL
-function closeModal(){
-document.getElementById('modal').classList.remove('open');
-}
-
-// COMPLETE MISSION
-function complete(id){
-
-if(!done.includes(id)){
-done.push(id);
-}
-
-save();
-closeModal();
-}
-
-// TODO FUNCTIONS
-function addTodo(){
-
-let input=document.getElementById('todoInput');
-let v=input.value.trim();
-
-if(!v)return;
-
-todos.push({text:v,done:false});
-
-save();
-openMission('todo');
-}
-
-function toggleTodo(i){
-
-todos[i].done=!todos[i].done;
-
-save();
-openMission('todo');
-}
-
-function delTodo(i){
-
-todos.splice(i,1);
-
-save();
-openMission('todo');
-}
-
-// MEDITATION TIMER
-let timeLeft=300;
-let timerInt;
-
+let timeLeft=300,timerInt;
 function startTimer(){
-
-clearInterval(timerInt);
-
-timeLeft=300;
-
-let el=document.getElementById('timer');
-
-if(el)el.innerText='05:00';
-
-timerInt=setInterval(()=>{
-
-timeLeft--;
-
-let m=Math.floor(timeLeft/60);
-let s=timeLeft%60;
-
-let timerElement=document.getElementById('timer');
-
-if(timerElement){
-timerElement.innerText=
-`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+ clearInterval(timerInt);timeLeft=300;
+ timerInt=setInterval(()=>{
+  timeLeft--;let m=Math.floor(timeLeft/60),s=timeLeft%60;
+  let el=document.getElementById('timer');
+  if(el)el.innerText=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  if(timeLeft<=0){clearInterval(timerInt);alert('Meditation complete. Well done!');}
+ },1000);
 }
 
-if(timeLeft<=0){
-
-clearInterval(timerInt);
-
-alert('Meditation complete. Well done!');
+function openSettings(){
+ const box=document.getElementById('modalBox');
+ box.innerHTML=`
+ <button onclick="closeModal()" style="background:#eee;color:#111;width:auto;float:right">✕ Close</button><br><br>
+ <h2>⚙️ Journey Settings</h2>
+ <p>Your progress matters. A reset changes your active streak or starts a new 21-day cycle. Previous journey records are kept in Journey History.</p>
+ <div class="history-item"><h3>🔥 Reset Streak</h3><p>Start your Brahmacharya streak again from today. Your current 21-day practice day and completed missions stay unchanged.</p><button class="warning" onclick="resetStreak()">Reset Streak</button></div>
+ <div class="history-item"><h3>🔄 Restart 21 Days</h3><p>Archive this journey and begin again from Day 1. Your previous journey record will be preserved.</p><button class="warning" onclick="restartJourney()">Restart 21 Days</button></div>`;
+ document.getElementById('modal').classList.add('open');
 }
 
-},1000);
+function archiveCurrentJourney(reason){
+ const history=readJSON(HISTORY_KEY,[]);
+ const dayRecords=[];
+ for(let d=1;d<=21;d++){
+  dayRecords.push({day:d,completed:readJSON('done_'+d,[]),reflection:localStorage.getItem('sleepNote_'+d)||''});
+ }
+ history.unshift({
+  id:'journey-'+Date.now(),
+  startDate:localStorage.getItem('startDate'),
+  archivedDate:todayString(),
+  reason,
+  currentDay,
+  streakDays:getStreakDays(),
+  days:dayRecords,
+  todos:readJSON('todos',[])
+ });
+ localStorage.setItem(HISTORY_KEY,JSON.stringify(history));
 }
 
-// COUNTDOWN
+function resetStreak(){
+ const ok=confirm('Reset your Brahmacharya streak to Day 1 from today? Your current 21-day practice progress will remain unchanged.');
+ if(!ok)return;
+ archiveCurrentJourney('Streak reset');
+ streakStart=todayString();
+ localStorage.setItem('streakStartDate',streakStart);
+ document.getElementById('streakText').innerText='🔥 1 Day Streak • Begin again, calmly.';
+ closeModal();
+ render();
+ alert('Your streak has been reset. Your practice progress is safe.');
+}
+
+function restartJourney(){
+ const ok=confirm('Restart the full 21-day practice from Day 1? Your current journey will be saved in Journey History first.');
+ if(!ok)return;
+ archiveCurrentJourney('Full 21-day restart');
+ for(let d=1;d<=21;d++){
+  localStorage.removeItem('done_'+d);
+  localStorage.removeItem('sleepNote_'+d);
+ }
+ localStorage.removeItem('todos');
+ const todayDate=new Date();
+ localStorage.setItem('startDate',todayDate.toDateString());
+ localStorage.setItem('streakStartDate',todayDate.toDateString());
+ location.reload();
+}
+
+function showHistory(){
+ const history=readJSON(HISTORY_KEY,[]);
+ const box=document.getElementById('modalBox');
+ let html=`<button onclick="closeModal()" style="background:#eee;color:#111;width:auto;float:right">✕ Close</button><br><br><h2>📜 Journey History</h2>`;
+ if(!history.length)html+='<p>No archived journeys yet. When you reset your streak or restart the 21-day practice, your previous record will appear here.</p>';
+ history.forEach((h,i)=>{
+  const completedDays=h.days.filter(d=>d.completed.length===5).length;
+  html+=`<div class="history-item"><h3>Journey ${history.length-i}</h3><p>Started: ${escapeHTML(h.startDate||'Unknown')}</p><p>Archived: ${escapeHTML(h.archivedDate)}</p><p>Reason: ${escapeHTML(h.reason)}</p><p>Last active day: ${h.currentDay} • Fully completed days: ${completedDays}</p></div>`;
+ });
+ box.innerHTML=html;
+ document.getElementById('modal').classList.add('open');
+}
+
 function updateCountdown(){
-
-let now=new Date();
-let mid=new Date();
-
-mid.setHours(24,0,0,0);
-
-let diff=mid-now;
-
-let h=Math.floor(diff/3600000);
-let m=Math.floor(diff%3600000/60000);
-
-document.getElementById('countdown').innerText=
-`${h}h ${m}m`;
+ const now=new Date(),mid=new Date();mid.setHours(24,0,0,0);
+ const diff=mid-now,h=Math.floor(diff/3600000),m=Math.floor(diff%3600000/60000);
+ document.getElementById('countdown').innerText=`${h}h ${m}m`;
 }
-
-// INITIALIZE
 setInterval(updateCountdown,60000);
-
 updateCountdown();
 render();
-
 </script>
 </body>
-</html>
+</html>'''
+
+out = Path("/mnt/data/index.html")
+out.write_text(html, encoding="utf-8")
+print(f"Created updated {out.name} ({out.stat().st_size:,} bytes)")
