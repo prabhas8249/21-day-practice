@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIDHI (सिद्धि) — 7-Day Free Brahmacharya Sankalpa Kit</title>
+
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              DEFAULT: '#0F233C',
+              dark: '#0A182B',
+              light: '#1B385C'
+            },
+            amberbrand: {
+              DEFAULT: '#F5C518',
+              hover: '#E0B20D',
+              soft: '#FFF8D6'
+            },
+            surface: '#F0F2F5'
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #F0F2F5;
+      color: #0F233C;
+    }
+    .view-hidden {
+      display: none !important;
+    }
+    .view-active {
+      display: block;
+      animation: fadeIn 0.25s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .breath-circle {
+      transition: transform 1.2s ease-in-out, box-shadow 1.2s ease-in-out, background-color 0.6s ease;
+    }
+    .breath-inhale {
+      transform: scale(1.25);
+      box-shadow: 0 0 0 18px rgba(245, 197, 24, 0.22);
+      background-color: #1B385C;
+    }
+    .breath-hold {
+      transform: scale(1.25);
+      box-shadow: 0 0 0 24px rgba(245, 197, 24, 0.35);
+      background-color: #0F233C;
+    }
+    .breath-exhale {
+      transform: scale(0.95);
+      box-shadow: 0 0 0 6px rgba(245, 197, 24, 0.12);
+      background-color: #0A182B;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ===================================================== -->
+  <!-- TOP STICKY NAVIGATION BAR                             -->
+  <!-- ===================================================== -->
+  <header class="sticky top-0 z-40 bg-navy text-white border-b border-white/10 shadow-md">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 cursor-pointer" onclick="showView('hub')">
+        <div class="w-9 h-9 rounded-xl bg-amberbrand text-navy flex items-center justify-center font-display font-extrabold text-lg shadow-sm">
+          सि
+        </div>
+        <div class="leading-tight">
+          <div class="font-display font-extrabold tracking-wide text-base sm:text-lg text-white">SIDHI</div>
+          <div class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-widest text-amberbrand">Brahmacharya &amp; Discipline</div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <span id="hubStatusBadge" class="px-3 py-1 rounded-full bg-white/10 text-amberbrand text-xs font-bold tracking-wide">
+          7-Day Free Kit
+        </span>
+        <button id="backToHubBtn" type="button" onclick="showView('hub')" class="hidden items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-bold transition-colors">
+          ← All 7 Days
+        </button>
+      </div>
+    </div>
+
+    <!-- Sticky Progress Bar (shown only inside Day Dashboard) -->
+    <div id="day1StickyProgress" class="hidden bg-navy-dark/95 border-t border-white/10">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-2 flex items-center gap-3">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-300 whitespace-nowrap">Today's Progress</span>
+        <div class="flex-1 h-2 bg-white/10 rounded-full overflow-hidden">
+          <div id="day1ProgressBar" class="h-full bg-amberbrand rounded-full transition-all duration-500" style="width: 0%;"></div>
+        </div>
+        <span id="day1ProgressText" class="text-xs font-extrabold text-amberbrand tabular-nums w-10 text-right">0%</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================== -->
+  <!-- MAIN CONTENT CONTAINER                                -->
+  <!-- ===================================================== -->
+  <main class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ===================================================== -->
+    <!-- VIEW 1: 7-DAY SANKALPA HUB                            -->
+    <!-- ===================================================== -->
+    <section id="viewHub" class="view-panel view-active">
+      <!-- Hero Banner -->
+      <div class="bg-navy text-white rounded-3xl p-6 sm:p-8 shadow-xl border border-white/10 mb-6 relative overflow-hidden">
+        <div class="absolute -top-20 -right-20 w-64 h-64 rounded-full bg-amberbrand/10 pointer-events-none"></div>
+        <div class="relative z-10">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amberbrand text-navy text-xs font-extrabold uppercase tracking-wider mb-3">
+            Free 7-Day Reset
+          </div>
+          <h1 class="font-display font-extrabold text-2xl sm:text-4xl tracking-tight leading-tight mb-4">
+            7-Day Brahmacharya Sankalpa Kit
+          </h1>
+
+          <!-- Practice Start Date Picker -->
+          <div class="bg-navy-dark/80 rounded-2xl p-4 border border-white/10 mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <span class="text-xs sm:text-sm font-bold text-amberbrand block">Choose Your Start Date</span>
+              <span id="unlockedDaySummary" class="text-[11px] sm:text-xs text-slate-300">Day 1 is unlocked today. Next days unlock daily at 12:00 AM.</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <input id="startDateInput" type="date" onchange="updateStartDate(this.value)" class="px-3 py-2 rounded-xl bg-navy text-white border border-white/20 text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-amberbrand" />
+              <button type="button" onclick="setStartDateToday()" class="px-3 py-2 rounded-xl bg-amberbrand hover:bg-amberbrand-hover text-navy font-bold text-xs transition-colors whitespace-nowrap">
+                Start Today
+              </button>
+            </div>
+          </div>
+
+          <!-- Overall 7-Day Progress Bar -->
+          <div class="bg-navy-dark/80 rounded-2xl p-4 border border-white/10">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs sm:text-sm font-semibold text-slate-200">Overall Sankalpa Progress</span>
+              <span id="hubProgressLabel" class="text-xs sm:text-sm font-bold text-amberbrand tabular-nums">0/7 Days Completed</span>
+            </div>
+            <div class="w-full h-2.5 bg-white/10 rounded-full overflow-hidden">
+              <div id="hubProgressBar" class="h-full bg-amberbrand rounded-full transition-all duration-500" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <!-- Live Streak Timer & Relapse Control -->
+          <div class="mt-4 bg-navy-dark/90 rounded-2xl p-4 border border-amberbrand/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-amberbrand block mb-1">Active Brahmacharya Streak Timer</span>
+              <div id="streakTimerDisplay" class="font-display font-extrabold text-xl sm:text-2xl text-white tabular-nums tracking-wide">
+                00d : 00h : 00m : 00s
+              </div>
+            </div>
+            <button type="button" onclick="openRelapseModal()" class="px-4 py-2.5 rounded-xl bg-red-500/20 hover:bg-red-500/30 border border-red-400/50 text-red-200 font-bold text-xs sm:text-sm transition-colors whitespace-nowrap">
+              I Relapsed — Restart
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 30-Day Journey Container (Rendered Dynamically: 4 cards per row on desktop) -->
+      <div id="thirtyDayContainer" class="space-y-8"></div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- VIEW 2: DAY SADHANA DASHBOARD (6 MODULES)             -->
+    <!-- ===================================================== -->
+    <section id="viewDay1" class="view-panel view-hidden">
+      <!-- Day Header Banner -->
+      <div class="mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+          <div id="activeDayBadge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-navy text-amberbrand text-xs font-bold uppercase tracking-wider mb-2">
+            Day 01 of 07 • Active Sadhana
+          </div>
+          <h1 id="activeDayTitle" class="font-display font-extrabold text-2xl sm:text-3xl text-navy">Digital Sunset &amp; Sankalpa</h1>
+          <p class="text-sm text-slate-600 mt-1">Work through the modules below at your own pace, or jump to the next day anytime.</p>
+        </div>
+        <button type="button" onclick="showView('hub')" class="self-start sm:self-auto text-xs font-bold text-navy hover:text-navy-light underline underline-offset-4">
+          ← Return to 7-Day Hub
+        </button>
+      </div>
+
+      <div class="space-y-6">
+
+        <!-- MODULE 1: DAY CHALLENGE CARD (THE CORE VOW) -->
+        <article class="bg-navy text-white rounded-3xl p-6 sm:p-8 shadow-lg border-2 border-amberbrand relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-40 h-40 bg-amberbrand/10 rounded-full -mr-16 -mt-16 pointer-events-none"></div>
+          <div class="relative z-10">
+            <div class="flex items-center justify-between gap-3 mb-4">
+              <div class="flex items-center gap-3">
+                <span class="w-9 h-9 rounded-xl bg-amberbrand text-navy font-display font-extrabold text-sm flex items-center justify-center shrink-0">01</span>
+                <span id="challengeCardLabel" class="text-xs font-extrabold uppercase tracking-widest text-amberbrand">Day 01 Challenge Card</span>
+              </div>
+              <span id="statusVow" class="px-2.5 py-1 rounded-full bg-white/10 text-slate-200 text-xs font-bold">Pending</span>
+            </div>
+
+            <h2 id="challengeCardTitle" class="font-display font-extrabold text-xl sm:text-2xl tracking-tight mb-3">
+              DAY 01: THE DIGITAL SUNSET &amp; SANKALPA
+            </h2>
+
+            <blockquote id="challengeCardQuote" class="bg-navy-dark/80 border-l-4 border-amberbrand rounded-r-2xl p-4 sm:p-5 text-slate-100 text-sm sm:text-base leading-relaxed italic mb-6">
+              “Zero explicit content, zero mindless short-form scrolling, and phone kept outside the bed after 10:00 PM tonight.”
+            </blockquote>
+
+            <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+              <button id="acceptVowBtn" type="button" onclick="toggleVow()" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-amberbrand hover:bg-amberbrand-hover text-navy font-display font-extrabold text-sm tracking-wide transition-all shadow-md active:scale-[0.98]">
+                I ACCEPT THIS SANKALPA
+              </button>
+              <span id="vowTimestamp" class="text-xs text-slate-300 font-medium hidden"></span>
+            </div>
+          </div>
+        </article>
+
+        <!-- MODULE 2: YOUR TASK (3 ACTION CHECKBOXES) -->
+        <article class="bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-slate-200">
+          <div class="flex items-start justify-between gap-3 mb-5">
+            <div class="flex items-center gap-3">
+              <span class="w-9 h-9 rounded-xl bg-navy text-amberbrand font-display font-bold text-sm flex items-center justify-center shrink-0">02</span>
+              <div>
+                <h2 class="font-display font-bold text-lg sm:text-xl text-navy">Your Task</h2>
+                <p class="text-xs sm:text-sm text-slate-500">3 non-negotiable physical &amp; mental actions for today.</p>
+              </div>
+            </div>
+            <span id="statusTasks" class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-500 text-xs font-bold">0/3</span>
+          </div>
+
+          <div class="space-y-3">
+            <label class="flex items-start gap-3.5 p-4 rounded-2xl border border-slate-200 bg-surface/60 hover:bg-amberbrand-soft/40 cursor-pointer transition-colors">
+              <input id="task1" type="checkbox" onchange="updateTasks()" class="mt-1 w-5 h-5 accent-navy rounded cursor-pointer shrink-0" />
+              <div>
+                <span class="block text-sm font-bold text-navy">Morning Activation</span>
+                <span class="block text-xs sm:text-sm text-slate-600 mt-0.5">Drink 2 glasses of water + wash face with cold water immediately after waking.</span>
+              </div>
+            </label>
+
+            <label class="flex items-start gap-3.5 p-4 rounded-2xl border border-slate-200 bg-surface/60 hover:bg-amberbrand-soft/40 cursor-pointer transition-colors">
+              <input id="task2" type="checkbox" onchange="updateTasks()" class="mt-1 w-5 h-5 accent-navy rounded cursor-pointer shrink-0" />
+              <div>
+                <span class="block text-sm font-bold text-navy">Physical Transmutation</span>
+                <span class="block text-xs sm:text-sm text-slate-600 mt-0.5">Complete 25 Push-ups &amp; 25 Squats (or a 15-minute brisk walk) whenever restlessness hits.</span>
+              </div>
+            </label>
+
+            <label class="flex items-start gap-3.5 p-4 rounded-2xl border border-slate-200 bg-surface/60 hover:bg-amberbrand-soft/40 cursor-pointer transition-colors">
+              <input id="task3" type="checkbox" onchange="updateTasks()" class="mt-1 w-5 h-5 accent-navy rounded cursor-pointer shrink-0" />
+              <div>
+                <span class="block text-sm font-bold text-navy">Deep Focus Block</span>
+                <span class="block text-xs sm:text-sm text-slate-600 mt-0.5">Complete 45 minutes of uninterrupted study or work with your phone in another room.</span>
+              </div>
+            </label>
+          </div>
+        </article>
+
+        <!-- MODULE 3: MEDITATION & PRANAYAMA (5-MIN TIMER + VIDEO TAB) -->
+        <article class="bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-slate-200">
+          <div class="flex items-start justify-between gap-3 mb-5">
+            <div class="flex items-center gap-3">
+              <span class="w-9 h-9 rounded-xl bg-navy text-amberbrand font-display font-bold text-sm flex items-center justify-center shrink-0">03</span>
+              <div>
+                <h2 class="font-display font-bold text-lg sm:text-xl text-navy">Meditation &amp; Pranayama</h2>
+                <p class="text-xs sm:text-sm text-slate-500">Nadi Shodhana (Alternate Nostril Breathing) + Stillness Gaze</p>
+              </div>
+            </div>
+            <span id="statusMeditation" class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-500 text-xs font-bold">Pending</span>
+          </div>
+
+          <!-- Tabs: Timer vs Guided Video -->
+          <div class="flex gap-2 p-1 bg-surface rounded-2xl mb-6">
+            <button id="medTabTimer" type="button" onclick="switchMeditationTab('timer')" class="flex-1 py-2.5 px-4 rounded-xl bg-navy text-amberbrand font-display font-bold text-xs sm:text-sm transition-all shadow-sm">
+              Breathing Timer (5 Min)
+            </button>
+            <button id="medTabVideo" type="button" onclick="switchMeditationTab('video')" class="flex-1 py-2.5 px-4 rounded-xl text-navy hover:bg-white/70 font-display font-bold text-xs sm:text-sm transition-all">
+              Guided Video
+            </button>
+          </div>
+
+          <!-- Timer Panel -->
+          <div id="medPanelTimer" class="flex flex-col items-center text-center py-4">
+            <div class="w-48 h-48 flex items-center justify-center mb-6">
+              <div id="breathCircle" class="breath-circle w-36 h-36 rounded-full bg-navy text-white border-4 border-amberbrand flex flex-col items-center justify-center shadow-lg">
+                <span id="breathPhase" class="text-[11px] font-bold uppercase tracking-wider text-amberbrand mb-1">Ready</span>
+                <span id="timerDisplay" class="font-display font-extrabold text-3xl tabular-nums">05:00</span>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-3 mb-4">
+              <button id="timerStartBtn" type="button" onclick="toggleTimer()" class="px-6 py-3 rounded-xl bg-amberbrand hover:bg-amberbrand-hover text-navy font-display font-extrabold text-sm transition-colors shadow-sm">
+                Start 5-Min Timer
+              </button>
+              <button type="button" onclick="resetTimer()" class="px-5 py-3 rounded-xl bg-surface hover:bg-slate-200 text-navy font-bold text-sm transition-colors">
+                Reset
+              </button>
+              <button id="markMeditationBtn" type="button" onclick="markMeditationDone()" class="px-5 py-3 rounded-xl bg-navy hover:bg-navy-light text-white font-bold text-sm transition-colors">
+                Mark Meditation Done
+              </button>
+            </div>
+            <p class="text-xs text-slate-500 max-w-md">
+              Pattern: Inhale left nostril (4s) → Hold (4s) → Exhale right nostril (6s). Keep your spine straight and eyes gently closed.
+            </p>
+          </div>
+
+          <!-- Video Panel -->
+          <div id="medPanelVideo" class="hidden">
+            <div class="aspect-video w-full rounded-2xl overflow-hidden bg-navy border border-slate-200 shadow-sm mb-4">
+              <iframe
+                class="w-full h-full"
+                src="https://www.youtube-nocookie.com/embed/TKNITh99roA"
+                title="Guided Nadi Shodhana Meditation"
+                frameborder="0"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+              </iframe>
+            </div>
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
+              <a href="https://www.youtube.com/watch?v=TKNITh99roA" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-navy hover:text-amberbrand-hover underline underline-offset-4">
+                Player blocked? Watch directly on YouTube ↗
+              </a>
+              <button id="markMeditationVideoBtn" type="button" onclick="markMeditationDone()" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-navy hover:bg-navy-light text-amberbrand font-bold text-xs sm:text-sm transition-colors">
+                Mark Meditation Done
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- MODULE 4: DAILY MISSION CARD -->
+        <article class="bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-slate-200">
+          <div class="flex items-start justify-between gap-3 mb-4">
+            <div class="flex items-center gap-3">
+              <span class="w-9 h-9 rounded-xl bg-navy text-amberbrand font-display font-bold text-sm flex items-center justify-center shrink-0">04</span>
+              <div>
+                <h2 class="font-display font-bold text-lg sm:text-xl text-navy">Daily Mission Card</h2>
+                <p class="text-xs sm:text-sm text-slate-500">The Higher Purpose — redirect energy into action.</p>
+              </div>
+            </div>
+            <span id="statusMission" class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-500 text-xs font-bold">Pending</span>
+          </div>
+
+          <div class="bg-amberbrand-soft rounded-2xl p-4 border border-amberbrand/50 mb-4">
+            <p class="font-display font-bold text-navy text-sm sm:text-base mb-1">“Energy conserved is power multiplied.”</p>
+            <p class="text-xs sm:text-sm text-slate-700">Write the #1 real-world goal or responsibility you are conserving your energy for today:</p>
+          </div>
+
+          <div id="missionInputArea" class="flex flex-col sm:flex-row gap-3">
+            <input id="missionInput" type="text" placeholder="e.g., Clear my UPSC mock test with full focus..." class="flex-1 px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amberbrand text-sm text-navy" />
+            <button type="button" onclick="saveMission()" class="px-6 py-3 rounded-xl bg-navy hover:bg-navy-light text-amberbrand font-display font-bold text-sm transition-colors whitespace-nowrap">
+              Save Mission
+            </button>
+          </div>
+
+          <div id="missionSavedArea" class="hidden bg-surface rounded-2xl p-4 border border-slate-200 flex items-center justify-between gap-3">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 block mb-0.5">Committed Mission</span>
+              <p id="missionSavedText" class="text-sm sm:text-base font-bold text-navy"></p>
+            </div>
+            <button type="button" onclick="editMission()" class="text-xs font-bold text-navy underline underline-offset-4 shrink-0">Edit</button>
+          </div>
+        </article>
+
+        <!-- MODULE 5: THE MIRROR (NIGHTLY SELF-AUDIT) -->
+        <article class="bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-slate-200">
+          <div class="flex items-start justify-between gap-3 mb-5">
+            <div class="flex items-center gap-3">
+              <span class="w-9 h-9 rounded-xl bg-navy text-amberbrand font-display font-bold text-sm flex items-center justify-center shrink-0">05</span>
+              <div>
+                <h2 class="font-display font-bold text-lg sm:text-xl text-navy">The Mirror</h2>
+                <p class="text-xs sm:text-sm text-slate-500">Nightly Self-Audit — answer with complete honesty.</p>
+              </div>
+            </div>
+            <span id="statusMirror" class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-500 text-xs font-bold">0/3</span>
+          </div>
+
+          <div class="space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-surface border border-slate-200">
+              <p class="text-sm font-semibold text-navy">1. Did I keep my eyes and mind clean today?</p>
+              <div class="flex gap-2 shrink-0" data-mirror="m1">
+                <button type="button" onclick="setMirror('m1', 'YES', this)" class="mirror-btn px-4 py-2 rounded-xl border border-slate-300 bg-white text-navy font-bold text-xs transition-colors">YES</button>
+                <button type="button" onclick="setMirror('m1', 'NO', this)" class="mirror-btn px-4 py-2 rounded-xl border border-slate-300 bg-white text-navy font-bold text-xs transition-colors">NO</button>
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-surface border border-slate-200">
+              <p class="text-sm font-semibold text-navy">2. When an urge or distraction came, did I act instead of giving in?</p>
+              <div class="flex gap-2 shrink-0" data-mirror="m2">
+                <button type="button" onclick="setMirror('m2', 'YES', this)" class="mirror-btn px-4 py-2 rounded-xl border border-slate-300 bg-white text-navy font-bold text-xs transition-colors">YES</button>
+                <button type="button" onclick="setMirror('m2', 'NO', this)" class="mirror-btn px-4 py-2 rounded-xl border border-slate-300 bg-white text-navy font-bold text-xs transition-colors">NO</button>
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-surface border border-slate-200">
+              <p class="text-sm font-semibold text-navy">3. If a younger version of me watched my actions today, would he respect me?</p>
+              <div class="flex gap-2 shrink-0" data-mirror="m3">
+                <button type="button" onclick="setMirror('m3', 'YES', this)" class="mirror-btn px-4 py-2 rounded-xl border border-slate-300 bg-white text-navy font-bold text-xs transition-colors">YES</button>
+                <button type="button" onclick="setMirror('m3', 'NO', this)" class="mirror-btn px-4 py-2 rounded-xl border border-slate-300 bg-white text-navy font-bold text-xs transition-colors">NO</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- MODULE 6: THE REWARD (BADGE ONLY — NO DISCOUNT CODE) -->
+        <article class="bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-slate-200">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+            <div class="flex items-center gap-3">
+              <span class="w-9 h-9 rounded-xl bg-navy text-amberbrand font-display font-bold text-sm flex items-center justify-center shrink-0">06</span>
+              <div>
+                <h2 class="font-display font-bold text-lg sm:text-xl text-navy">Your Badge &amp; Reward</h2>
+                <p class="text-xs sm:text-sm text-slate-500">Complete today's sections to earn your verified badge.</p>
+              </div>
+            </div>
+            <!-- Easy Preview Toggle for Testing -->
+            <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+              <input id="previewRewardToggle" type="checkbox" class="sr-only peer" onchange="renderRewardState()" />
+              <span class="w-9 h-5 bg-slate-200 rounded-full relative peer-checked:bg-amberbrand transition-colors">
+                <span class="absolute top-0.5 left-0.5 w-4 h-4 bg-white rounded-full shadow transition-transform peer-checked:translate-x-4"></span>
+              </span>
+              <span class="text-xs font-semibold text-slate-600">Preview Badge</span>
+            </label>
+          </div>
+
+          <!-- Locked Reward State -->
+          <div id="rewardLockedBox" class="bg-surface rounded-2xl p-6 border border-dashed border-slate-300 text-center">
+            <div class="w-12 h-12 rounded-2xl bg-slate-200 text-slate-500 flex items-center justify-center mx-auto mb-3">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+            </div>
+            <h3 class="font-display font-bold text-base text-navy mb-1">Badge Locked</h3>
+            <p class="text-sm text-slate-600 mb-4">Finish the remaining modules below to unlock your Day Digital Badge:</p>
+            <div id="remainingChecklist" class="flex flex-wrap justify-center gap-2"></div>
+          </div>
+
+          <!-- Unlocked Reward State (Badge Only, No Coupon) -->
+          <div id="rewardUnlockedBox" class="hidden space-y-5">
+            <!-- Celebratory Badge -->
+            <div class="bg-navy text-white rounded-2xl p-6 border-2 border-amberbrand text-center relative overflow-hidden">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amberbrand text-navy text-xs font-extrabold uppercase tracking-wider mb-3">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                Verified Badge Earned
+              </div>
+              <h3 id="unlockedBadgeTitle" class="font-display font-extrabold text-2xl sm:text-3xl text-amberbrand tracking-tight">
+                SANKALPA KEPT — DAY 1/7 COMPLETE
+              </h3>
+              <p class="text-slate-300 text-sm mt-2 max-w-lg mx-auto">
+                You chose self-respect over temporary pleasure. Every day you keep this vow, your mind gets sharper and your willpower grows stronger.
+              </p>
+            </div>
+
+            <!-- Wisdom Note on Ojas -->
+            <div class="bg-amberbrand-soft rounded-2xl p-5 border border-amberbrand/50">
+              <p class="text-xs font-extrabold uppercase tracking-wider text-navy mb-1.5">Wisdom Note • On Ojas (Vital Energy)</p>
+              <p class="text-sm text-navy leading-relaxed">
+                In ancient Indian tradition, <strong>Ojas</strong> is the refined essence of your physical and mental vitality. When you stop leaking attention and energy through compulsive habits, that same fire converts into calm confidence, memory retention, and fearless focus.
+              </p>
+            </div>
+
+            <!-- Clean Instamojo Link (No Discount Code) -->
+            <div class="bg-white rounded-2xl p-5 sm:p-6 border-2 border-navy shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+              <div>
+                <span class="inline-block px-2.5 py-0.5 rounded bg-navy text-amberbrand text-[11px] font-bold uppercase tracking-wider mb-2">
+                  Next Level
+                </span>
+                <h4 class="font-display font-extrabold text-lg sm:text-xl text-navy">
+                  90-Day Brahmacharya &amp; Virya Retention Workbook (PDF)
+                </h4>
+                <p class="text-sm text-slate-600 mt-1">
+                  Continue beyond Day 7 with the complete 90-day structured roadmap for <strong class="text-navy">₹249</strong>.
+                </p>
+              </div>
+              <button type="button" onclick="openInstamojoModal()" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-amberbrand hover:bg-amberbrand-hover text-navy font-display font-extrabold text-sm whitespace-nowrap shadow-sm transition-colors">
+                VIEW ON INSTAMOJO →
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- NEXT DAY / PREVIOUS DAY NAVIGATION (Always Available) -->
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2 pb-4">
+          <button id="prevDayBtn" type="button" onclick="goPrevDay()" class="w-full sm:w-auto px-5 py-3.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-navy font-display font-bold text-sm transition-colors">
+            ← Previous Day
+          </button>
+          <button id="nextDayBtn" type="button" onclick="goNextDay()" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-navy hover:bg-navy-light text-amberbrand font-display font-extrabold text-sm transition-colors shadow-md">
+            Go to Next Day →
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-navy text-slate-400 text-xs text-center py-5 px-4 border-t border-white/10 mt-8">
+    <p>© 2026 <strong class="text-white">SIDHI (सिद्धि)</strong> • Brahmacharya &amp; Daily Discipline System for Indian Men</p>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl bg-navy text-white border border-amberbrand/60 shadow-xl text-xs sm:text-sm font-semibold transition-all duration-300 opacity-0 translate-y-4 pointer-events-none">
+    <span id="toastMessage">Saved</span>
+  </div>
+
+  <!-- Demo Instamojo Checkout Modal (No Discount Code) -->
+  <div id="instamojoModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy/70 backdrop-blur-xs">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 relative">
+      <button type="button" onclick="closeInstamojoModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-surface hover:bg-slate-200 text-navy flex items-center justify-center font-bold transition-colors" aria-label="Close modal">
+        ×
+      </button>
+      <span class="inline-block px-2.5 py-1 rounded-full bg-amberbrand-soft text-navy text-xs font-bold mb-3">
+        Instamojo Digital Edition
+      </span>
+      <h3 class="font-display font-extrabold text-xl text-navy mb-1">
+        90-Day Brahmacharya Workbook
+      </h3>
+      <p class="text-sm text-slate-600 mb-4">
+        Instant PDF delivery to your email &amp; phone right after UPI/Card payment.
+      </p>
+
+      <div class="bg-surface rounded-2xl p-4 mb-5 flex justify-between text-base font-extrabold text-navy">
+        <span>Total Payable</span>
+        <span>₹249</span>
+      </div>
+
+      <button type="button" onclick="closeInstamojoModal()" class="w-full py-3 rounded-xl bg-navy hover:bg-navy-light text-amberbrand font-bold text-sm transition-colors">
+        Close Preview
+      </button>
+    </div>
+  </div>
+
+  <!-- Relapse / Restart Confirmation Modal -->
+  <div id="relapseModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy/70 backdrop-blur-xs">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 relative">
+      <button type="button" onclick="closeRelapseModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-surface hover:bg-slate-200 text-navy flex items-center justify-center font-bold transition-colors" aria-label="Close modal">
+        ×
+      </button>
+      <h3 class="font-display font-extrabold text-xl text-navy mb-2">Restart Your Sankalpa?</h3>
+      <p class="text-sm text-slate-600 mb-5 leading-relaxed">
+        Relapse is not the end — hiding from it is. Restarting will reset your live streak timer to <strong>00d : 00h : 00m : 00s</strong> and clear saved progress so you can begin again cleanly.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-2.5">
+        <button type="button" onclick="confirmRelapseReset()" class="flex-1 py-3 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm transition-colors">
+          Yes, Reset &amp; Restart
+        </button>
+        <button type="button" onclick="closeRelapseModal()" class="flex-1 py-3 rounded-xl bg-surface hover:bg-slate-200 text-navy font-semibold text-sm transition-colors">
+          Cancel
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'sidhi_30day_sankalpa_v1';
+
+    const DAY_CONTENT = {
+      1: {
+        title: 'Digital Sunset & Sankalpa',
+        cardTitle: 'DAY 01: THE DIGITAL SUNSET & SANKALPA',
+        quote: '“Zero explicit content, zero mindless short-form scrolling, and phone kept outside the bed after 10:00 PM tonight.”'
+      },
+      2: {
+        title: 'Brahma Muhurta Wake-Up',
+        cardTitle: 'DAY 02: WIN THE FIRST 60 MINUTES',
+        quote: '“Wake up before 6:00 AM, drink water, avoid your phone for the first 30 minutes, and sit in stillness.”'
+      },
+      3: {
+        title: 'Dopamine Fast & Eye Discipline',
+        cardTitle: 'DAY 03: PROTECT YOUR VISION',
+        quote: '“Lower your gaze from triggers, mute distracting accounts, and keep your attention pure for 24 hours.”'
+      },
+      4: {
+        title: 'Physical Transmutation',
+        cardTitle: 'DAY 04: CHANNEL ENERGY INTO STRENGTH',
+        quote: '“Whenever restless energy rises, drop immediately for 20 push-ups or take a brisk 15-minute walk.”'
+      },
+      5: {
+        title: 'Deep Focus & Mouna',
+        cardTitle: 'DAY 05: SILENCE & DEEP WORK',
+        quote: '“Practice 1 full hour of intentional silence (Mouna) paired with uninterrupted study or skill building.”'
+      },
+      6: {
+        title: 'Urge Surfing & Emergency Protocol',
+        cardTitle: 'DAY 06: OUTLAST THE WAVE',
+        quote: '“Every urge peaks and fades within 10 minutes. Breathe deeply, leave the room, and refuse to negotiate.”'
+      },
+      7: {
+        title: 'The 90-Day Oath & Graduation',
+        cardTitle: 'DAY 07: GRADUATE TO THE NEXT LEVEL',
+        quote: '“You proved you can master 7 days. Now decide who you will become over the next 30 and 90 days.”'
+      }
+    };
+
+    function createEmptyDay() {
+      return {
+        vowAccepted: false,
+        vowTime: '',
+        tasks: [false, false, false],
+        meditationDone: false,
+        missionText: '',
+        mirror: { m1: null, m2: null, m3: null }
+      };
+    }
+
+    function getTodayDateString() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function parseLocalDate(dateStr) {
+      const parts = dateStr.split('-').map(Number);
+      return new Date(parts[0], parts[1] - 1, parts[2]);
+    }
+
+    function getUnlockedDayCount() {
+      if (!appState.started) return 0;
+      const start = parseLocalDate(appState.startDate || getTodayDateString());
+      const today = parseLocalDate(getTodayDateString());
+      const diffMs = today - start;
+      const diffDays = Math.floor(diffMs / 86400000);
+      if (diffDays < 0) return 0; // Start date is in the future
+      return Math.min(7, diffDays + 1);
+    }
+
+    function getUnlockDateLabel(dayNum) {
+      const start = parseLocalDate(appState.startDate || getTodayDateString());
+      const unlockDate = new Date(start.getFullYear(), start.getMonth(), start.getDate() + (dayNum - 1));
+      return unlockDate.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+    }
+
+    function updateStartDate(dateStr) {
+      if (!dateStr) return;
+      appState.started = true;
+      appState.startDate = dateStr;
+      appState.streakStartTime = parseLocalDate(dateStr).getTime();
+      saveState();
+      renderHubProgress();
+      updateStreakTimer();
+      showToast(`Start date set to ${getUnlockDateLabel(1)}.`);
+    }
+
+    function setStartDateToday() {
+      const todayStr = getTodayDateString();
+      document.getElementById('startDateInput').value = todayStr;
+      appState.started = true;
+      appState.startDate = todayStr;
+      appState.streakStartTime = Date.now();
+      saveState();
+      renderHubProgress();
+      updateStreakTimer();
+      showToast('Started today! Timer running & Day 1 unlocked.');
+    }
+
+    function createDefaultState() {
+      return {
+        started: false,
+        activeDay: 1,
+        startDate: getTodayDateString(),
+        streakStartTime: null,
+        days: {
+          1: createEmptyDay(),
+          2: createEmptyDay(),
+          3: createEmptyDay(),
+          4: createEmptyDay(),
+          5: createEmptyDay(),
+          6: createEmptyDay(),
+          7: createEmptyDay()
+        }
+      };
+    }
+
+    // Load saved state from localStorage
+    let appState = createDefaultState();
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed && parsed.days) {
+          appState = parsed;
+          if (!appState.startDate) appState.startDate = getTodayDateString();
+          if (typeof appState.started !== 'boolean') {
+            appState.started = !!appState.streakStartTime;
+          }
+        }
+      }
+    } catch (e) {
+      appState = createDefaultState();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        // Ignore storage errors gracefully
+      }
+    }
+
+    function currentDayData() {
+      return appState.days[appState.activeDay];
+    }
+
+    // Timer State (300 seconds = 5 minutes)
+    const TOTAL_SECONDS = 300;
+    let remainingSeconds = TOTAL_SECONDS;
+    let timerInterval = null;
+    let timerRunning = false;
+    let cycleElapsed = 0;
+
+    // Live Brahmacharya Streak Timer
+    function updateStreakTimer() {
+      const el = document.getElementById('streakTimerDisplay');
+      if (!el) return;
+      if (!appState.started || !appState.streakStartTime) {
+        el.textContent = '00d : 00h : 00m : 00s';
+        return;
+      }
+      const elapsedSec = Math.max(0, Math.floor((Date.now() - appState.streakStartTime) / 1000));
+      const days = Math.floor(elapsedSec / 86400);
+      const hours = Math.floor((elapsedSec % 86400) / 3600);
+      const mins = Math.floor((elapsedSec % 3600) / 60);
+      const secs = elapsedSec % 60;
+      const pad = n => String(n).padStart(2, '0');
+      el.textContent = `${pad(days)}d : ${pad(hours)}h : ${pad(mins)}m : ${pad(secs)}s`;
+    }
+    setInterval(updateStreakTimer, 1000);
+
+    // Relapse Modal Controls
+    function openRelapseModal() {
+      document.getElementById('relapseModal').classList.remove('hidden');
+    }
+
+    function closeRelapseModal() {
+      document.getElementById('relapseModal').classList.add('hidden');
+    }
+
+    function confirmRelapseReset() {
+      appState = createDefaultState();
+      saveState();
+      closeRelapseModal();
+      updateStreakTimer();
+      renderHubProgress();
+      if (!document.getElementById('viewDay1').classList.contains('view-hidden')) {
+        renderActiveDay();
+      }
+      showToast('Timer reset to Day 0. Rise again stronger.');
+    }
+
+    // Toast Helper
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toastMessage');
+      if (!toast || !toastMsg) return;
+      toastMsg.textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+      }, 2800);
+    }
+
+    // Day Navigation (Calendar Locked for Days 1–7, Paid Plan for Days 8–30)
+    function openDay(dayNum) {
+      if (dayNum > 7) {
+        openInstamojoModal();
+        showToast('Days 8–30 are part of the Paid Plan.');
+        return;
+      }
+      const unlocked = getUnlockedDayCount();
+      if (!appState.started) {
+        showToast('Click "Start Today" to begin your journey and unlock Day 1.');
+        return;
+      }
+      if (dayNum > unlocked) {
+        const dateLabel = getUnlockDateLabel(dayNum);
+        showToast(`Day ${dayNum} unlocks on ${dateLabel} (12:00 AM).`);
+        return;
+      }
+      appState.activeDay = dayNum;
+      saveState();
+      renderActiveDay();
+      showView('day1');
+    }
+
+    function goNextDay() {
+      const nextDay = appState.activeDay + 1;
+      const unlocked = getUnlockedDayCount();
+      if (nextDay <= 7) {
+        if (nextDay > unlocked) {
+          showToast(`Day ${nextDay} unlocks on ${getUnlockDateLabel(nextDay)}.`);
+          return;
+        }
+        openDay(nextDay);
+      } else {
+        showView('hub');
+        showToast('You have reached Day 7! Return to the Hub anytime.');
+      }
+    }
+
+    function goPrevDay() {
+      if (appState.activeDay > 1) {
+        openDay(appState.activeDay - 1);
+      } else {
+        showView('hub');
+      }
+    }
+
+    // View Switching
+    function showView(viewName) {
+      const hub = document.getElementById('viewHub');
+      const day1 = document.getElementById('viewDay1');
+      const backBtn = document.getElementById('backToHubBtn');
+      const badge = document.getElementById('hubStatusBadge');
+      const stickyBar = document.getElementById('day1StickyProgress');
+
+      if (viewName === 'day1') {
+        hub.classList.replace('view-active', 'view-hidden');
+        day1.classList.replace('view-hidden', 'view-active');
+        backBtn.classList.remove('hidden');
+        backBtn.classList.add('inline-flex');
+        badge.classList.add('hidden');
+        stickyBar.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        day1.classList.replace('view-active', 'view-hidden');
+        hub.classList.replace('view-hidden', 'view-active');
+        backBtn.classList.add('hidden');
+        backBtn.classList.remove('inline-flex');
+        badge.classList.remove('hidden');
+        stickyBar.classList.add('hidden');
+        renderHubProgress();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function renderActiveDay() {
+      const d = appState.activeDay;
+      const meta = DAY_CONTENT[d];
+      const data = currentDayData();
+      const pad = String(d).padStart(2, '0');
+
+      document.getElementById('activeDayBadge').textContent = `Day ${pad} of 07 • Active Sadhana`;
+      document.getElementById('activeDayTitle').textContent = meta.title;
+      document.getElementById('challengeCardLabel').textContent = `Day ${pad} Challenge Card`;
+      document.getElementById('challengeCardTitle').textContent = meta.cardTitle;
+      document.getElementById('challengeCardQuote').textContent = meta.quote;
+      document.getElementById('unlockedBadgeTitle').textContent = `SANKALPA KEPT — DAY ${d}/7 COMPLETE`;
+
+      // Next / Prev buttons
+      const unlockedCount = getUnlockedDayCount();
+      document.getElementById('prevDayBtn').textContent = d > 1 ? `← Day ${d - 1}` : '← Back to Hub';
+      const nextBtn = document.getElementById('nextDayBtn');
+      if (d < 7) {
+        if (d + 1 > unlockedCount) {
+          nextBtn.textContent = `Day ${d + 1} Unlocks ${getUnlockDateLabel(d + 1)} 🔒`;
+          nextBtn.className = 'w-full sm:w-auto px-6 py-3.5 rounded-xl bg-slate-200 text-slate-600 font-display font-bold text-sm cursor-not-allowed';
+        } else {
+          nextBtn.textContent = `Go to Day ${d + 1} →`;
+          nextBtn.className = 'w-full sm:w-auto px-6 py-3.5 rounded-xl bg-navy hover:bg-navy-light text-amberbrand font-display font-extrabold text-sm transition-colors shadow-md';
+        }
+      } else {
+        nextBtn.textContent = 'Finish & View Hub →';
+        nextBtn.className = 'w-full sm:w-auto px-6 py-3.5 rounded-xl bg-navy hover:bg-navy-light text-amberbrand font-display font-extrabold text-sm transition-colors shadow-md';
+      }
+
+      // Tasks
+      document.getElementById('task1').checked = !!data.tasks[0];
+      document.getElementById('task2').checked = !!data.tasks[1];
+      document.getElementById('task3').checked = !!data.tasks[2];
+      const taskCount = data.tasks.filter(Boolean).length;
+      const statusTasks = document.getElementById('statusTasks');
+      statusTasks.textContent = taskCount + '/3';
+      statusTasks.className = taskCount === 3
+        ? 'px-2.5 py-1 rounded-full bg-amberbrand text-navy text-xs font-bold'
+        : 'px-2.5 py-1 rounded-full bg-slate-100 text-slate-500 text-xs font-bold';
+
+      // Meditation
+      const statusMed = document.getElementById('statusMeditation');
+      const medBtn = document.getElementById('markMeditationBtn');
+      const medVidBtn = document.getElementById('markMeditationVideoBtn');
+      if (data.meditationDone) {
+        statusMed.textContent = 'Done';
+        statusMed.className = 'px-2.5 py-1 rounded-full bg-amberbrand text-navy text-xs font-bold';
+        if (medBtn) medBtn.textContent = '✓ Meditation Completed';
+        if (medVidBtn) medVidBtn.textContent = '✓ Meditation Completed';
+      } else {
+        statusMed.textContent = 'Pending';
+        statusMed.className = 'px-2.5 py-1 rounded-full bg-slate-100 text-slate-500 text-xs font-bold';
+        if (medBtn) medBtn.textContent = 'Mark Meditation Done';
+        if (medVidBtn) medVidBtn.textContent = 'Mark Meditation Done';
+      }
+
+      // Mission
+      const statusMission = document.getElementById('statusMission');
+      if (data.missionText) {
+        document.getElementById('missionInput').value = data.missionText;
+        document.getElementById('missionSavedText').textContent = data.missionText;
+        document.getElementById('missionInputArea').classList.add('hidden');
+        document.getElementById('missionSavedArea').classList.remove('hidden');
+        statusMission.textContent = 'Saved';
+        statusMission.className = 'px-2.5 py-1 rounded-full bg-amberbrand text-navy text-xs font-bold';
+      } else {
+        document.getElementById('missionInput').value = '';
+        document.getElementById('missionInputArea').classList.remove('hidden');
+        document.getElementById('missionSavedArea').classList.add('hidden');
+        statusMission.textContent = 'Pending';
+        statusMission.className = 'px-2.5 py-1 rounded-full bg-slate-100 text-slate-500 text-xs font-bold';
+      }
+
+      // Mirror
+      ['m1', 'm2', 'm3'].forEach(key => {
+        const group = document.querySelector(`[data-mirror="${key}"]`);
+        if (!group) return;
+        group.querySelectorAll('.mirror-btn').forEach(b => {
+          if (b.textContent.trim() === data.mirror[key]) {
+            b.classList.remove('bg-white', 'text-navy', 'border-slate-300');
+            b.classList.add('bg-navy', 'text-amberbrand', 'border-navy');
+          } else {
+            b.classList.remove('bg-navy', 'text-amberbrand', 'border-navy');
+            b.classList.add('bg-white', 'text-navy', 'border-slate-300');
+          }
+        });
+      });
+      const mCount = Object.values(data.mirror).filter(Boolean).length;
+      const statusMirror = document.getElementById('statusMirror');
+      statusMirror.textContent = mCount + '/3';
+      statusMirror.className = mCount === 3
+        ? 'px-2.5 py-1 rounded-full bg-amberbrand text-navy text-xs font-bold'
+        : 'px-2.5 py-1 rounded-full bg-slate-100 text-slate-500 text-xs font-bold';
+
+      document.getElementById('previewRewardToggle').checked = false;
+      updateOverallProgress();
+    }
+
+    // Module 1: Day Challenge Card
+    function toggleVow() {
+      const data = currentDayData();
+      data.vowAccepted = !data.vowAccepted;
+      if (data.vowAccepted) {
+        const now = new Date();
+        data.vowTime = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        showToast('Sankalpa accepted. Stay firm for the next 24 hours.');
+      }
+      saveState();
+      renderActiveDay();
+    }
+
+    // Module 2: Your Task (3 Action Checkboxes)
+    function updateTasks() {
+      const data = currentDayData();
+      data.tasks = [
+        document.getElementById('task1').checked,
+        document.getElementById('task2').checked,
+        document.getElementById('task3').checked
+      ];
+      saveState();
+      const count = data.tasks.filter(Boolean).length;
+      const status = document.getElementById('statusTasks');
+      status.textContent = count + '/3';
+      status.className = count === 3
+        ? 'px-2.5 py-1 rounded-full bg-amberbrand text-navy text-xs font-bold'
+        : 'px-2.5 py-1 rounded-full bg-slate-100 text-slate-500 text-xs font-bold';
+      updateOverallProgress();
+    }
+
+    // Module 3: Meditation Tab Switcher & Breathing Timer
+    function switchMeditationTab(tab) {
+      const timerPanel = document.getElementById('medPanelTimer');
+      const videoPanel = document.getElementById('medPanelVideo');
+      const timerBtn = document.getElementById('medTabTimer');
+      const videoBtn = document.getElementById('medTabVideo');
+
+      if (tab === 'video') {
+        timerPanel.classList.add('hidden');
+        videoPanel.classList.remove('hidden');
+        videoBtn.className = 'flex-1 py-2.5 px-4 rounded-xl bg-navy text-amberbrand font-display font-bold text-xs sm:text-sm transition-all shadow-sm';
+        timerBtn.className = 'flex-1 py-2.5 px-4 rounded-xl text-navy hover:bg-white/70 font-display font-bold text-xs sm:text-sm transition-all';
+      } else {
+        videoPanel.classList.add('hidden');
+        timerPanel.classList.remove('hidden');
+        timerBtn.className = 'flex-1 py-2.5 px-4 rounded-xl bg-navy text-amberbrand font-display font-bold text-xs sm:text-sm transition-all shadow-sm';
+        videoBtn.className = 'flex-1 py-2.5 px-4 rounded-xl text-navy hover:bg-white/70 font-display font-bold text-xs sm:text-sm transition-all';
+      }
+    }
+
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return m + ':' + s;
+    }
+
+    function updateBreathPhase() {
+      const circle = document.getElementById('breathCircle');
+      const phaseEl = document.getElementById('breathPhase');
+      const step = cycleElapsed % 14;
+      circle.classList.remove('breath-inhale', 'breath-hold', 'breath-exhale');
+      if (step < 4) {
+        phaseEl.textContent = 'Inhale Left (4s)';
+        circle.classList.add('breath-inhale');
+      } else if (step < 8) {
+        phaseEl.textContent = 'Hold (4s)';
+        circle.classList.add('breath-hold');
+      } else {
+        phaseEl.textContent = 'Exhale Right (6s)';
+        circle.classList.add('breath-exhale');
+      }
+    }
+
+    function toggleTimer() {
+      const startBtn = document.getElementById('timerStartBtn');
+      if (timerRunning) {
+        clearInterval(timerInterval);
+        timerRunning = false;
+        startBtn.textContent = 'Resume Timer';
+        document.getElementById('breathPhase').textContent = 'Paused';
+      } else {
+        timerRunning = true;
+        startBtn.textContent = 'Pause Timer';
+        updateBreathPhase();
+        timerInterval = setInterval(() => {
+          if (remainingSeconds <= 0) {
+            clearInterval(timerInterval);
+            timerRunning = false;
+            startBtn.textContent = 'Start 5-Min Timer';
+            document.getElementById('breathPhase').textContent = 'Complete';
+            markMeditationDone();
+            return;
+          }
+          remainingSeconds -= 1;
+          cycleElapsed += 1;
+          document.getElementById('timerDisplay').textContent = formatTime(remainingSeconds);
+          updateBreathPhase();
+        }, 1000);
+      }
+    }
+
+    function resetTimer() {
+      clearInterval(timerInterval);
+      timerRunning = false;
+      remainingSeconds = TOTAL_SECONDS;
+      cycleElapsed = 0;
+      document.getElementById('timerDisplay').textContent = formatTime(remainingSeconds);
+      document.getElementById('breathPhase').textContent = 'Ready';
+      document.getElementById('timerStartBtn').textContent = 'Start 5-Min Timer';
+      document.getElementById('breathCircle').classList.remove('breath-inhale', 'breath-hold', 'breath-exhale');
+    }
+
+    function markMeditationDone() {
+      currentDayData().meditationDone = true;
+      saveState();
+      const status = document.getElementById('statusMeditation');
+      status.textContent = 'Done';
+      status.className = 'px-2.5 py-1 rounded-full bg-amberbrand text-navy text-xs font-bold';
+      const btn = document.getElementById('markMeditationBtn');
+      const videoBtn = document.getElementById('markMeditationVideoBtn');
+      if (btn) btn.textContent = '✓ Meditation Completed';
+      if (videoBtn) videoBtn.textContent = '✓ Meditation Completed';
+      showToast('Meditation marked complete. Well done.');
+      updateOverallProgress();
+    }
+
+    // Module 4: Daily Mission
+    function saveMission() {
+      const input = document.getElementById('missionInput');
+      const val = input.value.trim();
+      if (!val) {
+        showToast('Please write your #1 goal first.');
+        input.focus();
+        return;
+      }
+      currentDayData().missionText = val;
+      saveState();
+      document.getElementById('missionSavedText').textContent = val;
+      document.getElementById('missionInputArea').classList.add('hidden');
+      document.getElementById('missionSavedArea').classList.remove('hidden');
+      const status = document.getElementById('statusMission');
+      status.textContent = 'Saved';
+      status.className = 'px-2.5 py-1 rounded-full bg-amberbrand text-navy text-xs font-bold';
+      updateOverallProgress();
+    }
+
+    function editMission() {
+      document.getElementById('missionSavedArea').classList.add('hidden');
+      document.getElementById('missionInputArea').classList.remove('hidden');
+      document.getElementById('missionInput').focus();
+    }
+
+    // Module 5: The Mirror
+    function setMirror(key, answer, btn) {
+      const data = currentDayData();
+      data.mirror[key] = answer;
+      saveState();
+      const group = btn.parentElement;
+      group.querySelectorAll('.mirror-btn').forEach(b => {
+        b.classList.remove('bg-navy', 'text-amberbrand', 'border-navy');
+        b.classList.add('bg-white', 'text-navy', 'border-slate-300');
+      });
+      btn.classList.remove('bg-white', 'text-navy', 'border-slate-300');
+      btn.classList.add('bg-navy', 'text-amberbrand', 'border-navy');
+
+      const count = Object.values(data.mirror).filter(Boolean).length;
+      const status = document.getElementById('statusMirror');
+      status.textContent = count + '/3';
+      status.className = count === 3
+        ? 'px-2.5 py-1 rounded-full bg-amberbrand text-navy text-xs font-bold'
+        : 'px-2.5 py-1 rounded-full bg-slate-100 text-slate-500 text-xs font-bold';
+      updateOverallProgress();
+    }
+
+    // Progress & Reward Calculation
+    function isDayComplete(dayNum) {
+      const d = appState.days[dayNum];
+      return d.vowAccepted && d.tasks.every(Boolean) && d.meditationDone && d.missionText.length > 0 && Object.values(d.mirror).every(Boolean);
+    }
+
+    function getModuleStatus() {
+      const d = currentDayData();
+      return [
+        { name: 'Challenge Vow', done: d.vowAccepted },
+        { name: '3 Daily Tasks', done: d.tasks.every(Boolean) },
+        { name: 'Meditation', done: d.meditationDone },
+        { name: 'Daily Mission', done: d.missionText.length > 0 },
+        { name: 'The Mirror', done: Object.values(d.mirror).every(Boolean) }
+      ];
+    }
+
+    function renderHubProgress() {
+      const unlockedCount = getUnlockedDayCount();
+      const dateInput = document.getElementById('startDateInput');
+      if (dateInput && dateInput.value !== appState.startDate) {
+        dateInput.value = appState.startDate;
+      }
+
+      const summaryEl = document.getElementById('unlockedDaySummary');
+      if (summaryEl) {
+        if (!appState.started) {
+          summaryEl.textContent = 'Click "Start Today" to start the timer and unlock Day 1.';
+        } else if (unlockedCount === 0) {
+          summaryEl.textContent = `Starts on ${getUnlockDateLabel(1)}. Day 1 will unlock automatically then.`;
+        } else if (unlockedCount < 7) {
+          summaryEl.textContent = `Day ${unlockedCount} is unlocked today. Day ${unlockedCount + 1} unlocks on ${getUnlockDateLabel(unlockedCount + 1)}.`;
+        } else {
+          summaryEl.textContent = 'All 7 free Beginner days are unlocked! Upgrade for Days 8–30.';
+        }
+      }
+
+      let completedDays = 0;
+      for (let i = 1; i <= 7; i++) {
+        if (isDayComplete(i)) completedDays++;
+      }
+      document.getElementById('hubProgressLabel').textContent = `${completedDays}/7 Free Days Completed`;
+      document.getElementById('hubProgressBar').style.width = `${Math.round((completedDays / 7) * 100)}%`;
+
+      // Render 30-Day Journey in 4-column grid grouped by Level
+      const container = document.getElementById('thirtyDayContainer');
+      if (!container) return;
+
+      const levels = [
+        {
+          title: 'Level 1: Beginner',
+          subtitle: 'Days 1–7 • Free (Unlocks Daily by Calendar)',
+          badgeClass: 'bg-amberbrand text-navy',
+          start: 1,
+          end: 7,
+          paid: false
+        },
+        {
+          title: 'Level 2: Intermediate',
+          subtitle: 'Days 8–15 • Paid Plan Required',
+          badgeClass: 'bg-navy text-amberbrand',
+          start: 8,
+          end: 15,
+          paid: true
+        },
+        {
+          title: 'Level 3: Master',
+          subtitle: 'Days 16–30 • Paid Plan Required',
+          badgeClass: 'bg-navy-dark text-white',
+          start: 16,
+          end: 30,
+          paid: true
+        }
+      ];
+
+      container.innerHTML = levels.map(level => {
+        let cardsHtml = '';
+        for (let day = level.start; day <= level.end; day++) {
+          const pad = String(day).padStart(2, '0');
+          if (!level.paid) {
+            const done = isDayComplete(day);
+            const isLocked = day > unlockedCount;
+            const meta = DAY_CONTENT[day];
+            const statusHtml = done
+              ? '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">✓ Done</span>'
+              : isLocked
+                ? `<span class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-600 text-[10px] font-bold">🔒 ${getUnlockDateLabel(day)}</span>`
+                : '<span class="px-2 py-0.5 rounded-full bg-amberbrand-soft text-navy text-[10px] font-bold">Unlocked</span>';
+
+            const borderClass = isLocked
+              ? 'border-slate-200 bg-slate-50 opacity-75'
+              : done
+                ? 'border-emerald-300 bg-white'
+                : 'border-amberbrand bg-white shadow-sm hover:shadow-md';
+
+            cardsHtml += `
+              <div onclick="openDay(${day})" role="button" tabindex="0" class="cursor-pointer rounded-xl sm:rounded-2xl p-2 sm:p-3.5 border-2 ${borderClass} transition-all flex flex-col justify-between min-h-[100px] sm:min-h-[125px]">
+                <div>
+                  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-1.5 sm:mb-2">
+                    <span class="self-start px-1.5 py-0.5 rounded bg-navy text-amberbrand text-[9px] sm:text-[11px] font-extrabold tracking-wider">D${pad}</span>
+                    ${statusHtml}
+                  </div>
+                  <h4 class="font-display font-bold text-[10px] sm:text-xs text-navy leading-tight line-clamp-2">${meta.title}</h4>
+                </div>
+                <div class="text-[9px] sm:text-[11px] font-bold ${isLocked ? 'text-slate-500' : 'text-navy'} pt-1.5 mt-1.5 border-t border-slate-100 truncate">
+                  ${isLocked ? `🔒 ${getUnlockDateLabel(day)}` : done ? 'Review →' : 'Start →'}
+                </div>
+              </div>
+            `;
+          } else {
+            cardsHtml += `
+              <div onclick="openDay(${day})" role="button" tabindex="0" class="cursor-pointer rounded-xl sm:rounded-2xl p-2 sm:p-3.5 border border-slate-300 bg-slate-100 hover:border-navy hover:bg-white transition-all flex flex-col justify-between min-h-[100px] sm:min-h-[125px] opacity-85">
+                <div>
+                  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-1.5 sm:mb-2">
+                    <span class="self-start px-1.5 py-0.5 rounded bg-slate-300 text-navy text-[9px] sm:text-[11px] font-extrabold tracking-wider">D${pad}</span>
+                    <span class="self-start px-1.5 py-0.5 rounded-full bg-navy text-amberbrand text-[9px] sm:text-[10px] font-bold">🔒</span>
+                  </div>
+                  <h4 class="font-display font-bold text-[10px] sm:text-xs text-slate-700 leading-tight line-clamp-2">${level.title.replace('Level 2: ', '').replace('Level 3: ', '')}</h4>
+                </div>
+                <div class="text-[9px] sm:text-[11px] font-bold text-navy pt-1.5 mt-1.5 border-t border-slate-200 truncate">
+                  Paid →
+                </div>
+              </div>
+            `;
+          }
+        }
+
+        return `
+          <div>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 mb-2.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full ${level.badgeClass} text-[10px] sm:text-xs font-extrabold uppercase tracking-wider">${level.title}</span>
+                <span class="text-[11px] sm:text-xs font-semibold text-slate-600">${level.subtitle}</span>
+              </div>
+            </div>
+            <div class="grid grid-cols-4 gap-2 sm:gap-3">
+              ${cardsHtml}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updateOverallProgress() {
+      const modules = getModuleStatus();
+      const doneCount = modules.filter(m => m.done).length;
+      const pct = Math.round((doneCount / modules.length) * 100);
+
+      document.getElementById('day1ProgressBar').style.width = pct + '%';
+      document.getElementById('day1ProgressText').textContent = pct + '%';
+
+      renderHubProgress();
+      renderRewardState();
+    }
+
+    function renderRewardState() {
+      const modules = getModuleStatus();
+      const allDone = modules.every(m => m.done);
+      const previewOn = document.getElementById('previewRewardToggle').checked;
+      const lockedBox = document.getElementById('rewardLockedBox');
+      const unlockedBox = document.getElementById('rewardUnlockedBox');
+      const checklist = document.getElementById('remainingChecklist');
+
+      if (allDone || previewOn) {
+        lockedBox.classList.add('hidden');
+        unlockedBox.classList.remove('hidden');
+      } else {
+        unlockedBox.classList.add('hidden');
+        lockedBox.classList.remove('hidden');
+        checklist.innerHTML = modules
+          .filter(m => !m.done)
+          .map(m => `<span class="px-3 py-1 rounded-full bg-white border border-slate-200 text-xs font-semibold text-slate-600">${m.name}</span>`)
+          .join('');
+      }
+    }
+
+    // Modal Helpers
+    function openInstamojoModal() {
+      document.getElementById('instamojoModal').classList.remove('hidden');
+    }
+
+    function closeInstamojoModal() {
+      document.getElementById('instamojoModal').classList.add('hidden');
+    }
+
+    // Initialize on load
+    updateStreakTimer();
+    renderHubProgress();
+    renderRewardState();
+  </script>
+</body>
+</html>
